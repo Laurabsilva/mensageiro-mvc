@@ -1,0 +1,564 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: mensageiro mvc
+meta:
+  id: wrk_b9450be6f4984a40ba116bf0c4ec1cf7
+  created: 1796163075099
+  modified: 1796163585314
+  description: >-
+    # Mensageiro Local — MVC
+
+
+    ## Sobre o projeto
+
+
+    O Mensageiro Local é um projeto desenvolvido nas aulas de Desenvolvimento de
+    Sistemas. Nesta etapa, organizamos o código utilizando o padrão MVC,
+    separando os arquivos em pastas para facilitar o desenvolvimento.
+
+
+    ## Organização
+
+
+    O projeto possui as seguintes pastas:
+
+
+    - **Models:** dados das mensagens.
+
+    - **Views:** parte visual do sistema.
+
+    - **Controllers:** funções do sistema.
+
+    - **Routes:** caminhos das requisições.
+
+    - **Data:** arquivo onde as mensagens ficam salvas.
+
+
+    ## Como executar
+
+
+    No terminal, dentro da pasta do projeto, execute:
+
+
+    ```bash
+
+    npm install
+
+    npm start
+
+    ```
+
+
+    O sistema fica disponível em `http://localhost:3000`.
+
+
+    ## Requisições e testes
+
+
+    No Insomnia, organizamos as requisições nas pastas GET, POST, PUT e DELETE.
+
+
+    Testamos as consultas, o envio de mensagens e algumas situações de erro,
+    como campos vazios e textos acima do limite permitido.
+
+
+    O nome do usuário pode ter até 40 caracteres e a mensagem até 500.
+
+
+    ## Salvamento
+
+
+    As mensagens ficam armazenadas no arquivo `data/mensagens.json`. Também
+    verificamos se continuavam salvas após reiniciar o servidor.
+
+
+    Nesta atividade, organizamos e documentamos as requisições e exportamos a
+    Collection do Insomnia em formato JSON.
+collection:
+  - name: GET
+    meta:
+      id: fld_3d9880d51340429890ac8029e0979c9d
+      created: 1796163085071
+      modified: 1796163122600
+      sortKey: -1796163085071
+      description: ""
+    children:
+      - url: http://localhost:3000/status
+        name: status
+        meta:
+          id: req_b347b8f8ac2d4d67ad698918e7ec4282
+          created: 1796163125517
+          modified: 1796163467775
+          isPrivate: false
+          description: >-
+            ## Status da API
+
+
+            **Camada responsável:** Controller — `sistemaController.js`.
+
+
+            **Parâmetros e validações:** Não possui parâmetros. A requisição
+            apenas verifica se a API está funcionando.
+
+
+            **Resposta de sucesso — 200 OK:**
+
+
+            ```json
+
+            {
+              "status": "online",
+              "sprint": 6
+            }
+
+            ```
+
+
+            **Possíveis erros:** Caso o servidor esteja desligado ou
+            indisponível, não será possível realizar a requisição.
+          sortKey: -1796163125517
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/sobre
+        name: sobre
+        meta:
+          id: req_5f367380570c44b8b7fea0c7d18507fb
+          created: 1796163156825
+          modified: 1796163476959
+          isPrivate: false
+          description: >-
+            ## Sobre o Projeto
+
+
+            **Camada responsável:** Controller — `sistemaController.js`.
+
+
+            **Parâmetros e validações:** Não possui parâmetros. Retorna uma
+            informação sobre as tecnologias utilizadas no projeto.
+
+
+            **Resposta de sucesso — 200 OK:**
+
+
+            ```text
+
+            Mensageiro Local com Node.js, Express e ES Modules.
+
+            ```
+
+
+            **Possíveis erros:** Caso o servidor esteja desligado ou
+            indisponível, a requisição não poderá ser realizada.
+          sortKey: -1796163156825
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/mensagens
+        name: listar-mensagem
+        meta:
+          id: req_966d2ebceeb24c75a6e23df42df105dd
+          created: 1796163177119
+          modified: 1796163485837
+          isPrivate: false
+          description: >-
+            ## Listar Mensagens
+
+
+            **Camada responsável:** Controller — `mensagemController.js`, com
+            acesso aos dados pelo Model.
+
+
+            **Parâmetros e validações:** Não possui parâmetros obrigatórios.
+            Retorna a lista de mensagens cadastradas.
+
+
+            **Resposta de sucesso — 200 OK:**
+
+
+            Retorna uma lista em formato JSON com as mensagens armazenadas.
+
+
+            **Possíveis erros:** Caso ocorra algum problema na consulta dos
+            dados, a requisição poderá retornar um erro do servidor.
+          sortKey: -1796163177119
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/mensagens/1
+        name: consulta-id
+        meta:
+          id: req_8d413834df334a649335573387bb349e
+          created: 1796163212337
+          modified: 1796163492229
+          isPrivate: false
+          description: >-
+            ## Consultar Mensagem por ID
+
+
+            **Camada responsável:** Controller — `mensagemController.js`, com
+            acesso aos dados pelo Model.
+
+
+            **Parâmetros e validações:**
+
+            - `id`: identifica a mensagem que será consultada.
+
+            - Deve ser informado um ID correspondente a uma mensagem cadastrada.
+
+
+            **Resposta de sucesso — 200 OK:**
+
+
+            Retorna os dados da mensagem encontrada.
+
+
+            **Resposta de erro — 404 Not Found:**
+
+
+            ```json
+
+            {
+              "erro": "Mensagem não encontrada."
+            }
+
+            ```
+
+
+            Esse erro acontece quando o ID informado não corresponde a nenhuma
+            mensagem cadastrada.
+          sortKey: -1796163212337
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/total-mensagens
+        name: total-mensagens
+        meta:
+          id: req_12a02d67ffa0487395364b3ca0b9b679
+          created: 1796163231975
+          modified: 1796163499071
+          isPrivate: false
+          description: >-
+            ## Total de Mensagens
+
+
+            **Camada responsável:** Controller — `mensagemController.js`, com
+            acesso aos dados pelo Model.
+
+
+            **Parâmetros e validações:** Não possui parâmetros. A requisição
+            realiza a contagem das mensagens cadastradas.
+
+
+            **Resposta de sucesso — 200 OK:**
+
+
+            ```json
+
+            {
+              "total": 0
+            }
+
+            ```
+
+
+            O número apresentado representa a quantidade atual de mensagens
+            armazenadas.
+          sortKey: -1796163231975
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: POST
+    meta:
+      id: fld_db2b30e20ee74321bdf00552d21bff37
+      created: 1796163100628
+      modified: 1796163100628
+      sortKey: -1796163100628
+      description: ""
+    children:
+      - url: http://localhost:3000/mensagens
+        name: enviar-mensagem
+        meta:
+          id: req_23bd2480c2254cb8af938740315399dd
+          created: 1796163267454
+          modified: 1796163519205
+          isPrivate: false
+          description: >-
+            ## Enviar Mensagem
+
+
+            **Camada responsável:** Controller — `mensagemController.js`, com
+            acesso ao Model para salvar os dados.
+
+
+            **Parâmetros e validações:**
+
+
+            O envio deve ser feito no formato JSON, com os seguintes campos:
+
+
+            - `usuario`: obrigatório, deve ser um texto e pode ter até 40
+            caracteres.
+
+            - `texto`: obrigatório, deve ser um texto e pode ter até 500
+            caracteres.
+
+
+            **Exemplo de envio:**
+
+
+            ```json
+
+            {
+              "usuario": "Aluno Teste",
+              "texto": "Mensagem enviada pelo MVC"
+            }
+
+            ```
+
+
+            **Resposta de sucesso — 201 Created:**
+
+
+            Retorna os dados da mensagem cadastrada, incluindo seu ID e a data
+            de criação.
+
+
+            **Resposta de erro — 400 Bad Request:**
+
+
+            Quando os campos estão vazios ou possuem valores inválidos:
+
+
+            ```json
+
+            {
+              "erro": "Informe usuário e mensagem."
+            }
+
+            ```
+
+
+            Quando o nome ou o texto ultrapassam os limites permitidos:
+
+
+            ```json
+
+            {
+              "erro": "Nome ou mensagem muito longos."
+            }
+
+            ```
+
+
+            **Resposta de erro — 500 Internal Server Error:**
+
+
+            ```json
+
+            {
+              "erro": "Não foi possível salvar a mensagem."
+            }
+
+            ```
+
+
+            Esse erro indica que ocorreu um problema durante o salvamento da
+            mensagem.
+          sortKey: -1796163267454
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "usuario": "Aluno Teste",
+              "texto": "Mensagem enviada pelo MVC"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: PUT
+    meta:
+      id: fld_56ca833b036949768e1c3f6ab645c9c7
+      created: 1796163109110
+      modified: 1796163310782
+      sortKey: -1796163109110
+      description: ""
+    children:
+      - url: ""
+        name: atualizar-mensagem
+        meta:
+          id: req_27c593d58124472782d3ea765b07d7be
+          created: 1796163313265
+          modified: 1796163530884
+          isPrivate: false
+          description: >-
+            ## Atualizar Mensagem por ID
+
+
+            **Camada responsável:** Funcionalidade planejada para a camada
+            Controller, com acesso ao Model.
+
+
+            **Parâmetros e validações:**
+
+
+            - `id`: identifica a mensagem que seria atualizada.
+
+            - `usuario`: novo nome do usuário.
+
+            - `texto`: novo conteúdo da mensagem.
+
+            - Os campos deveriam seguir os limites de 40 caracteres para o nome
+            e 500 para o texto.
+
+
+            **Exemplo de envio:**
+
+
+            ```json
+
+            {
+              "usuario": "Aluno Teste",
+              "texto": "Mensagem editada"
+            }
+
+            ```
+
+
+            **Respostas esperadas:**
+
+
+            - 200 OK: mensagem atualizada.
+
+            - 400 Bad Request: dados inválidos.
+
+            - 404 Not Found: mensagem não encontrada.
+
+
+            **Observação:** essa rota ainda não está implementada na versão
+            atual do projeto. A requisição foi criada no Insomnia para
+            documentar a estrutura solicitada.
+          sortKey: -1796163313265
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "usuario": "Aluno Teste",
+              "texto": "Mensagem editada"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: DELETE
+    meta:
+      id: fld_38a172328f29436fa181ea775d3eec5d
+      created: 1796163117242
+      modified: 1796163117242
+      sortKey: -1796163117242
+      description: ""
+    children:
+      - url: http://localhost:3000/mensagens/1
+        name: New Request
+        meta:
+          id: req_77e4a47dd4d84b50a1b326638097d6b1
+          created: 1796163351590
+          modified: 1796163537550
+          isPrivate: false
+          description: >-
+            ## Remover Mensagem por ID
+
+
+            **Camada responsável:** Funcionalidade planejada para a camada
+            Controller, com acesso ao Model.
+
+
+            **Parâmetros e validações:**
+
+
+            - `id`: identifica a mensagem que seria removida.
+
+            - Deve corresponder a uma mensagem existente.
+
+
+            **Respostas esperadas:**
+
+
+            - 200 OK ou 204 No Content: mensagem removida.
+
+            - 404 Not Found: mensagem não encontrada.
+
+
+            **Observação:** essa rota ainda não está implementada na versão
+            atual do projeto. A requisição foi criada no Insomnia para
+            documentar a estrutura solicitada.
+          sortKey: -1796163351590
+        method: DELETE
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_9d280408f216262c676d810ad8753d09c353c26a
+    created: 1796163075106
+    modified: 1796163075106
+environments:
+  name: Base Environment
+  meta:
+    id: env_9d280408f216262c676d810ad8753d09c353c26a
+    created: 1796163075103
+    modified: 1796163075103
+    isPrivate: false
